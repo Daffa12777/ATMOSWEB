@@ -183,3 +183,152 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
   .metrics{grid-template-columns:1fr}
   .meta-row{grid-template-columns:1fr}
 }
+
+/* =========================================================================
+   Halaman tambahan (Real-time, History, Alerts, Devices, Reports, Settings)
+   ========================================================================= */
+
+/* menu-item kini berupa <button> */
+.menu-item{border:0;width:100%;text-align:left;font-family:inherit;background:transparent}
+
+/* tabel data */
+.table-wrap{overflow-x:auto}
+table.atmos{width:100%;border-collapse:collapse;font-size:13.5px}
+table.atmos th{text-align:left;color:var(--ink-faint);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.atmos td{padding:11px 12px;border-bottom:1px solid var(--line);font-weight:600}
+table.atmos tr:last-child td{border-bottom:0}
+table.atmos tbody tr:hover td{background:var(--bg)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:100px}
+
+/* grid kartu statistik */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.stat .k{font-size:12px;color:var(--ink-faint);font-weight:600}
+.stat .v{font-size:28px;font-weight:800;margin-top:4px;line-height:1.1}
+
+/* grid node sensor */
+.node-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.node{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.node .nm{font-weight:700;font-size:14.5px}
+.node .nv{font-size:30px;font-weight:800;margin-top:6px;line-height:1}
+
+/* tombol */
+.btn{font:inherit;font-weight:700;font-size:13.5px;border:0;cursor:pointer;border-radius:12px;padding:11px 18px;background:var(--red-600);color:#fff;display:inline-flex;align-items:center;gap:8px;transition:.18s}
+.btn:hover{background:var(--red-700)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* baris pengaturan */
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set-row:last-child{border-bottom:0}
+.set-row .sk{font-weight:700;font-size:14.5px}
+.set-row .sd{color:var(--ink-soft);font-size:12.5px;margin-top:2px;max-width:46ch}
+.set-row code{background:var(--bg);padding:3px 9px;border-radius:8px;font-size:12.5px;color:var(--red-700)}
+
+/* state kosong */
+.empty{text-align:center;color:var(--ink-faint);padding:40px 20px;font-size:14px}
+
+/* =========================================================================
+   ANIMASI & POLES TAMPILAN (v2)
+   ========================================================================= */
+
+/* Latar dekoratif lembut yang bergerak pelan */
+.main{position:relative;isolation:isolate}
+.main::before{
+  content:'';position:fixed;z-index:-1;top:-15%;right:-8%;
+  width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle at center, rgba(210,45,45,.10), transparent 65%);
+  filter:blur(8px);animation:floatBlob 16s ease-in-out infinite;pointer-events:none;
+}
+@keyframes floatBlob{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-40px,40px) scale(1.12)}
+}
+
+/* Kartu: hover terangkat + transisi halus */
+.card{transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease}
+.metric:hover,.gauge-card:hover,.chart-card:hover,
+.status-card:hover,.insight:hover,.meta:hover{
+  transform:translateY(-4px);
+  box-shadow:0 1px 2px rgba(122,15,23,.05),0 28px 55px -22px rgba(122,15,23,.42);
+}
+
+/* Entrance berjenjang untuk kartu metrik */
+.metrics .card{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.metrics .card:nth-child(1){animation-delay:.02s}
+.metrics .card:nth-child(2){animation-delay:.10s}
+.metrics .card:nth-child(3){animation-delay:.18s}
+.metrics .card:nth-child(4){animation-delay:.26s}
+
+/* ---- Kartu AQI: kilau menyapu + ikon bernapas ---- */
+.aqi-card::after{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.20),transparent);
+  transform:skewX(-20deg);animation:sheen 5.5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes sheen{0%{left:-60%}55%{left:150%}100%{left:150%}}
+
+.aqi-leaf svg{animation:breathe 3.6s ease-in-out infinite;transform-origin:center}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+.aqi-value{transition:color .4s ease}
+
+/* Titik denyut pada status AQI (pengganti emoji) */
+.aqi-status{align-items:center}
+.aqi-pulse{
+  width:11px;height:11px;border-radius:50%;background:#fff;display:inline-block;flex:none;
+  animation:pulseRing 1.9s ease-out infinite;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}
+  70%{box-shadow:0 0 0 11px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+
+/* Ikon metrik & insight "bernapas" halus */
+.m-ic svg,.leaf-i svg{animation:breathe 4.4s ease-in-out infinite;transform-origin:center}
+
+/* ---- Status list: indikator titik (pengganti emoji) ---- */
+.srow-ind{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.srow-dot{width:11px;height:11px;border-radius:50%}
+.srow.is-current .srow-dot{animation:miniPulse 1.8s ease-out infinite}
+@keyframes miniPulse{
+  0%{box-shadow:0 0 0 0 var(--accent)}
+  70%{box-shadow:0 0 0 7px rgba(0,0,0,0)}
+  100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+}
+
+/* ---- Status perangkat & live dot berdenyut ---- */
+.device-online .od{animation:onlinePulse 2.2s ease-out infinite}
+@keyframes onlinePulse{
+  0%{box-shadow:0 0 0 0 rgba(62,224,125,.45)}
+  70%{box-shadow:0 0 0 9px rgba(62,224,125,0)}
+  100%{box-shadow:0 0 0 0 rgba(62,224,125,0)}
+}
+.mode-switch .live-dot{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---- Grafik: cincin denyut di titik terbaru ---- */
+.ping-now{fill:var(--red-600);transform-box:fill-box;transform-origin:center;animation:ping 1.7s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.4);opacity:0}}
+
+/* ---- Gauge: angka berdenyut lembut ---- */
+.gauge-num{animation:numGlow 3s ease-in-out infinite}
+@keyframes numGlow{0%,100%{opacity:1}50%{opacity:.78}}
+
+/* ---- Menu sidebar: indikator geser saat aktif ---- */
+.menu-item{position:relative;overflow:hidden}
+.menu-item.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:4px;height:60%;border-radius:0 4px 4px 0;background:var(--red-600);
+  animation:slideIn .3s ease both;
+}
+@keyframes slideIn{from{height:0;opacity:0}to{height:60%;opacity:1}}
+
+/* ---- Tombol transisi halus ---- */
+.ranges button,.mode-switch button{transition:.18s}
+
+/* Hormati preferensi reduce-motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important}
+  .card{transition:none}
+}

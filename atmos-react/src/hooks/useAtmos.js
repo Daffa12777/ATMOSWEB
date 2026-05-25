@@ -3,10 +3,11 @@ import { MAX_HISTORY, REFRESH_MS } from '../config';
 import { getReading, getLiveHistory, toHistEntry } from '../utils/api';
 
 export function useAtmos() {
-  const [mode, setMode]           = useState('demo');
-  const [data, setData]           = useState(null);
-  const [history, setHistory]     = useState([]);
+  const [mode, setMode]             = useState('demo');
+  const [data, setData]             = useState(null);
+  const [history, setHistory]       = useState([]);
   const [alertCount, setAlertCount] = useState(0);
+  const [alerts, setAlerts]         = useState([]); // log anomali (untuk halaman Alerts)
 
   // ref agar loop interval selalu membaca mode terbaru tanpa restart interval
   const modeRef = useRef('demo');
@@ -19,7 +20,13 @@ export function useAtmos() {
         const next = [...prev, toHistEntry(d)];
         return next.length > MAX_HISTORY ? next.slice(1) : next;
       });
-      if (d.is_anomaly) setAlertCount(c => c + 1);
+      if (d.is_anomaly) {
+        setAlertCount(c => c + 1);
+        setAlerts(prev => [
+          { time: new Date(), aqi: d.aqi, gas: d.gas_ppm, category: d.category },
+          ...prev,
+        ].slice(0, 50));
+      }
     }
   }
 
@@ -40,5 +47,5 @@ export function useAtmos() {
     }
   }
 
-  return { mode, data, history, alertCount, switchMode };
+  return { mode, data, history, alertCount, alerts, switchMode };
 }

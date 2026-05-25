@@ -1,8 +1,21 @@
 import { useState, useEffect } from 'react';
 
-export default function TopBar({ mode, switchMode, alertCount }) {
-  const [clock, setClock]   = useState('--:--:--');
-  const [dateLbl, setDate]  = useState('--');
+// Judul & subjudul header per halaman
+const PAGE_META = {
+  dashboard: { title: 'Hello, Mahasiswa!',  sub: "Here's your real-time air quality overview", wave: true },
+  realtime:  { title: 'Real-time Data',     sub: 'Pembacaan sensor terbaru secara langsung' },
+  history:   { title: 'History',            sub: 'Riwayat pembacaan kualitas udara' },
+  alerts:    { title: 'Alerts',             sub: 'Daftar peringatan & anomali terdeteksi' },
+  devices:   { title: 'Devices',            sub: 'Status perangkat & titik sensor kampus' },
+  reports:   { title: 'Reports',            sub: 'Ringkasan & ekspor data' },
+  settings:  { title: 'Settings',           sub: 'Konfigurasi dashboard ATMOS' },
+};
+
+export default function TopBar({ mode, switchMode, alertCount, page }) {
+  const [clock, setClock]  = useState('--:--:--');
+  const [dateLbl, setDate] = useState('--');
+
+  const meta = PAGE_META[page] || PAGE_META.dashboard;
 
   useEffect(() => {
     function tick() {
@@ -18,23 +31,15 @@ export default function TopBar({ mode, switchMode, alertCount }) {
   return (
     <header className="topbar">
       <div className="greet">
-        <h2>Hello, Mahasiswa! <span className="wave">👋</span></h2>
-        <p>Here's your real-time air quality overview</p>
+        <h2>{meta.title} {meta.wave && <span className="wave">👋</span>}</h2>
+        <p>{meta.sub}</p>
       </div>
 
       <div className="top-actions">
         {/* Mode toggle */}
         <div className="mode-switch">
-          <button
-            data-mode="demo"
-            className={mode === 'demo' ? 'on' : ''}
-            onClick={() => switchMode('demo')}
-          >Demo</button>
-          <button
-            data-mode="live"
-            className={mode === 'live' ? 'on' : ''}
-            onClick={() => switchMode('live')}
-          >
+          <button data-mode="demo" className={mode === 'demo' ? 'on' : ''} onClick={() => switchMode('demo')}>Demo</button>
+          <button data-mode="live" className={mode === 'live' ? 'on' : ''} onClick={() => switchMode('live')}>
             <span className="live-dot"></span>Live
           </button>
         </div>
